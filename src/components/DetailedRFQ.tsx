@@ -81,19 +81,54 @@ export default function DetailedRFQ() {
     fileInputRef.current?.click();
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.agreeToTerms) {
       alert("Please agree to the Terms & Conditions.");
       return;
     }
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    try {
+      const dataToSend = new FormData();
+      dataToSend.append("formType", "detailed");
+      dataToSend.append("fullName", formData.fullName);
+      dataToSend.append("companyName", formData.companyName);
+      dataToSend.append("emailAddress", formData.emailAddress);
+      dataToSend.append("countryCode", formData.countryCode);
+      dataToSend.append("phoneNumber", formData.phoneNumber);
+      dataToSend.append("productCategory", formData.productCategory);
+      dataToSend.append("productDescription", formData.productDescription);
+      dataToSend.append("productLink", formData.productLink);
+      dataToSend.append("estimatedQuantity", formData.estimatedQuantity);
+      dataToSend.append("targetBudget", formData.targetBudget);
+      dataToSend.append("deliveryPostcode", formData.deliveryPostcode);
+      dataToSend.append("additionalRequirements", formData.additionalRequirements);
+      
+      if (photoFile) {
+        dataToSend.append("photoFile", photoFile);
+      }
+
+      const response = await fetch("/api/send-rfq", {
+        method: "POST",
+        body: dataToSend,
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Failed to submit request.");
+      }
+
       // Redirect to the premium Product Sourcing Services checkout page
       router.push("/sourcing-service");
-    }, 1500);
+    } catch (err: any) {
+      console.error(err);
+      alert(`Error submitting request: ${err.message || "Something went wrong"}`);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
 
   return (
     <section id="detailed-rfq" className="detailed-rfq-section">

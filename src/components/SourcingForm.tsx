@@ -30,14 +30,42 @@ export default function SourcingForm() {
     fileInputRef.current?.click();
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    try {
+      const dataToSend = new FormData();
+      dataToSend.append("formType", "quick");
+      dataToSend.append("activeTab", activeTab);
+
+      if (activeTab === "photo" && photoFile) {
+        dataToSend.append("photoFile", photoFile);
+      } else if (activeTab === "link") {
+        dataToSend.append("productLink", productLink);
+      } else if (activeTab === "description") {
+        dataToSend.append("productDescription", productDescription);
+      }
+
+      const response = await fetch("/api/send-rfq", {
+        method: "POST",
+        body: dataToSend,
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Failed to submit request.");
+      }
+
       setSubmitted(true);
-    }, 1500);
+    } catch (err: any) {
+      console.error(err);
+      alert(`Error submitting request: ${err.message || "Something went wrong"}`);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
 
   return (
     <section id="sourcing-request" className="rfq-section">
