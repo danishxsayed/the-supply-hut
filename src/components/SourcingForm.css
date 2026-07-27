@@ -601,6 +601,11 @@
 }
 
 @media (max-width: 768px) {
+  .rfq-tabs-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
   .rfq-highlights-row {
     grid-template-columns: repeat(2, 1fr);
   }
