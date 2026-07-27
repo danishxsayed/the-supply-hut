@@ -189,6 +189,19 @@
   background-color: transparent;
 }
 
+.custom-country-code-input {
+  width: 75px;
+  border: none;
+  border-right: 1.5px solid var(--border-medium);
+  padding: 0.8rem 0.5rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  background-color: var(--bg-alt);
+  text-align: center;
+}
+
+
 .form-item-select {
   width: 100%;
   padding: 0.8rem 1rem;

@@ -24,6 +24,7 @@ export default function DetailedRFQ() {
   
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [customCountryCode, setCustomCountryCode] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const countryCodes = [
@@ -95,7 +96,7 @@ export default function DetailedRFQ() {
       dataToSend.append("fullName", formData.fullName);
       dataToSend.append("companyName", formData.companyName);
       dataToSend.append("emailAddress", formData.emailAddress);
-      dataToSend.append("countryCode", formData.countryCode);
+      dataToSend.append("countryCode", formData.countryCode === "other" ? customCountryCode : formData.countryCode);
       dataToSend.append("phoneNumber", formData.phoneNumber);
       dataToSend.append("productCategory", formData.productCategory);
       dataToSend.append("productDescription", formData.productDescription);
@@ -225,7 +226,18 @@ export default function DetailedRFQ() {
                           {c.flag} {c.code}
                         </option>
                       ))}
+                      <option value="other">🌐 Other</option>
                     </select>
+                    {formData.countryCode === "other" && (
+                      <input 
+                        type="text" 
+                        placeholder="+XX" 
+                        value={customCountryCode} 
+                        onChange={(e) => setCustomCountryCode(e.target.value)} 
+                        className="custom-country-code-input"
+                        required 
+                      />
+                    )}
                     <input 
                       type="tel" 
                       name="phoneNumber" 
