@@ -18,8 +18,7 @@ export default function DetailedRFQ() {
     estimatedQuantity: "",
     targetBudget: "",
     deliveryPostcode: "",
-    additionalRequirements: "",
-    agreeToTerms: false
+    additionalRequirements: ""
   });
   
   const [photoFile, setPhotoFile] = useState<File | null>(null);
@@ -84,10 +83,6 @@ export default function DetailedRFQ() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.agreeToTerms) {
-      alert("Please agree to the Terms & Conditions.");
-      return;
-    }
     setIsSubmitting(true);
 
     try {
@@ -403,21 +398,7 @@ export default function DetailedRFQ() {
               </div>
             </div>
 
-            {/* Agreement Checkbox */}
-            <div className="agreement-checkbox-wrapper">
-              <input 
-                type="checkbox" 
-                id="agreeToTermsDetailed" 
-                name="agreeToTerms" 
-                checked={formData.agreeToTerms} 
-                onChange={handleCheckboxChange} 
-                className="agreement-check-input"
-                required 
-              />
-              <label htmlFor="agreeToTermsDetailed" className="agreement-check-label">
-                I agree to the Terms & Conditions and consent to having my information processed for sourcing matching manufacturers.
-              </label>
-            </div>
+
 
             {/* Submit Button */}
             <div className="detailed-form-submit-container">
