@@ -261,7 +261,7 @@ export default function SourcingForm() {
                 Chat with our team on WhatsApp for quick assistance and product enquiries.
               </p>
               <a 
-                href="https://wa.me/447721855393" 
+                href="https://wa.me/447345953795" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="btn btn-wa-chat"
