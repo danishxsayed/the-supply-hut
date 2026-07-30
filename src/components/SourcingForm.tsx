@@ -30,39 +30,30 @@ export default function SourcingForm() {
     fileInputRef.current?.click();
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
 
-    try {
-      const dataToSend = new FormData();
-      dataToSend.append("formType", "quick");
-      dataToSend.append("activeTab", activeTab);
-
-      if (activeTab === "photo" && photoFile) {
-        dataToSend.append("photoFile", photoFile);
-      } else if (activeTab === "link") {
-        dataToSend.append("productLink", productLink);
-      } else if (activeTab === "description") {
-        dataToSend.append("productDescription", productDescription);
+    // Dispatch custom event to fill the detailed RFQ form
+    const event = new CustomEvent("quick-rfq-submit", {
+      detail: {
+        activeTab,
+        photoFile,
+        productLink,
+        productDescription,
       }
+    });
+    window.dispatchEvent(event);
 
-      const response = await fetch("/api/send-rfq", {
-        method: "POST",
-        body: dataToSend,
+    // Scroll to the detailed RFQ form smoothly
+    const element = document.getElementById("detailed-rfq");
+    if (element) {
+      const headerOffset = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.scrollY - headerOffset;
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
       });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || "Failed to submit request.");
-      }
-
-      setSubmitted(true);
-    } catch (err: any) {
-      console.error(err);
-      alert(`Error submitting request: ${err.message || "Something went wrong"}`);
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
@@ -182,12 +173,12 @@ export default function SourcingForm() {
 
               {/* Main Submit Button */}
               <div className="rfq-submit-container text-center">
-                <button type="submit" className="btn btn-rfq-submit" disabled={isSubmitting}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="submit-plane-svg">
-                    <line x1="22" y1="2" x2="11" y2="13"></line>
-                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                <button type="submit" className="btn btn-rfq-submit">
+                  <span>Continue to Sourcing Request</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="submit-plane-svg" style={{ transform: "rotate(90deg)" }}>
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <polyline points="19 12 12 19 5 12"></polyline>
                   </svg>
-                  <span>{isSubmitting ? "Submitting Request..." : "Submit a Product Request (RFQ)"}</span>
                 </button>
               </div>
 

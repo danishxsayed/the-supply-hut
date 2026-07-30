@@ -48,7 +48,7 @@ export default function Footer() {
   return (
     <footer id="footer" className="footer">
       <div className="container footer-grid">
-        
+
         {/* Column 1: Brand Info & Socials */}
         <div className="footer-brand">
           <a href="/#hero" className="logo mb-4" onClick={(e) => handleScrollToSection(e, "hero")}>

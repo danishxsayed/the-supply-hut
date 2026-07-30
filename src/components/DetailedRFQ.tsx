@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import "./DetailedRFQ.css";
 
@@ -25,6 +25,30 @@ export default function DetailedRFQ() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [customCountryCode, setCustomCountryCode] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const handleQuickRFQ = (e: Event) => {
+      const customEvent = e as CustomEvent;
+      if (!customEvent.detail) return;
+      
+      const { activeTab, photoFile: quickPhotoFile, productLink: quickProductLink, productDescription: quickProductDescription } = customEvent.detail;
+      
+      setFormData(prev => ({
+        ...prev,
+        productLink: activeTab === "link" ? (quickProductLink || "") : prev.productLink,
+        productDescription: activeTab === "description" ? (quickProductDescription || "") : prev.productDescription
+      }));
+
+      if (activeTab === "photo" && quickPhotoFile) {
+        setPhotoFile(quickPhotoFile);
+      }
+    };
+
+    window.addEventListener("quick-rfq-submit", handleQuickRFQ);
+    return () => {
+      window.removeEventListener("quick-rfq-submit", handleQuickRFQ);
+    };
+  }, []);
 
   const countryCodes = [
     { code: "+44", flag: "🇬🇧", name: "United Kingdom" },
