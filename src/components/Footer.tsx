@@ -93,7 +93,7 @@ export default function Footer() {
             <li><a href="/#categories" onClick={(e) => handleScrollToSection(e, "categories")}>Categories</a></li>
             <li><a href="/#services" onClick={(e) => handleScrollToSection(e, "services")}>Sourcing Services</a></li>
             <li><a href="/#how-it-works" onClick={(e) => handleScrollToSection(e, "how-it-works")}>How It Works</a></li>
-            <li><a href="/#categories" onClick={(e) => handleScrollToSection(e, "categories")}>Catalogues</a></li>
+            <li><a href="/Product Catalogue.pdf" target="_blank" rel="noopener noreferrer">Catalogues</a></li>
             <li><a href="/#detailed-rfq" onClick={handleScrollToForm}>Contact</a></li>
           </ul>
         </div>
