@@ -62,7 +62,6 @@ export default function Header() {
           <a href="/#how-it-works" className="nav-link" onClick={(e) => handleLinkClick(e, "how-it-works")}>How It Works</a>
           <a href="/#who-we-help" className="nav-link" onClick={(e) => handleLinkClick(e, "who-we-help")}>Who We Help</a>
           <a href="/#footer" className="nav-link" onClick={(e) => handleLinkClick(e, "footer")}>About Us</a>
-          <a href="/#detailed-rfq" className="nav-link" onClick={(e) => handleLinkClick(e, "detailed-rfq")}>Contact</a>
           
           <a href="/#detailed-rfq" className="btn btn-header-enquiry" onClick={(e) => handleLinkClick(e, "detailed-rfq")}>
             <span>Send an Enquiry</span>
@@ -93,7 +92,6 @@ export default function Header() {
             <a href="/#how-it-works" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "how-it-works")}>How It Works</a>
             <a href="/#who-we-help" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "who-we-help")}>Who We Help</a>
             <a href="/#footer" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "footer")}>About Us</a>
-            <a href="/#detailed-rfq" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "detailed-rfq")}>Contact</a>
             
             <a href="/#detailed-rfq" className="btn btn-header-enquiry w-full" onClick={(e) => handleLinkClick(e, "detailed-rfq")}>
               <span>Send an Enquiry</span>
