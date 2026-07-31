@@ -358,8 +358,27 @@
   }
   
   .hero-highlights-grid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 1rem;
+    max-width: 100%;
+  }
+
+  .highlight-icon-wrapper {
+    width: 36px;
+    height: 36px;
+  }
+
+  .highlight-svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .highlight-title {
+    font-size: 0.88rem;
+  }
+
+  .highlight-subtitle {
+    font-size: 0.78rem;
   }
   
   .hero-stats-banner {
