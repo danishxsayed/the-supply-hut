@@ -1,6 +1,6 @@
 .hero-section {
-  padding-top: calc(var(--header-height) + 3rem);
-  padding-bottom: 6rem;
+  padding-top: calc(var(--header-height) + 1.25rem);
+  padding-bottom: 3rem;
   background-color: #ffffff;
   position: relative;
   overflow: hidden;
@@ -333,8 +333,8 @@
 
 @media (max-width: 768px) {
   .hero-section {
-    padding-top: calc(var(--header-height) + 1.5rem);
-    padding-bottom: 4rem;
+    padding-top: calc(var(--header-height) + 0.75rem);
+    padding-bottom: 2rem;
   }
   
   .hero-title {

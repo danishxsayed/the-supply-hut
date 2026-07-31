@@ -1,5 +1,5 @@
 .services-section {
-  padding: 6rem 0;
+  padding: 3rem 0;
   background-color: #ffffff;
 }
 
@@ -9,7 +9,7 @@
   grid-template-columns: 1.1fr 1.9fr;
   gap: 4rem;
   align-items: start;
-  margin-bottom: 7rem;
+  margin-bottom: 3.5rem;
 }
 
 .why-choose-left-text {
@@ -288,7 +288,7 @@
 
 @media (max-width: 768px) {
   .services-section {
-    padding: 4rem 0;
+    padding: 2rem 0;
   }
   
   .why-choose-cards-grid {
