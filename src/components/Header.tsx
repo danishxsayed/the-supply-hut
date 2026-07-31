@@ -8,7 +8,49 @@ import "./Header.css";
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [premiumHovered, setPremiumHovered] = useState(false);
+  const [mobilePremiumHovered, setMobilePremiumHovered] = useState(false);
   const pathname = usePathname();
+
+  const premiumHighlightStyle = {
+    background: premiumHovered 
+      ? "linear-gradient(135deg, #ffc837 0%, #fc4a1a 100%)" 
+      : "linear-gradient(135deg, #e28a1c 0%, #ffc837 100%)",
+    color: premiumHovered ? "#ffffff" : "#04162e",
+    fontSize: "0.82rem",
+    fontWeight: 700,
+    padding: "0.5rem 1.1rem",
+    borderRadius: "20px",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    boxShadow: premiumHovered 
+      ? "0 6px 20px rgba(226, 138, 28, 0.4)" 
+      : "0 4px 15px rgba(226, 138, 28, 0.25)",
+    border: "1px solid rgba(255, 255, 255, 0.1)",
+    textDecoration: "none",
+    transform: premiumHovered ? "translateY(-2px)" : "translateY(0)",
+    transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+    cursor: "pointer"
+  };
+
+  const mobilePremiumStyle = {
+    background: mobilePremiumHovered 
+      ? "linear-gradient(135deg, #ffc837 0%, #fc4a1a 100%)" 
+      : "linear-gradient(135deg, #e28a1c 0%, #ffc837 100%)",
+    color: mobilePremiumHovered ? "#ffffff" : "#04162e",
+    fontSize: "1.05rem",
+    fontWeight: 800,
+    padding: "0.8rem 1.5rem",
+    borderRadius: "8px",
+    textAlign: "center" as const,
+    boxShadow: "0 4px 12px rgba(226, 138, 28, 0.2)",
+    border: "none",
+    textDecoration: "none",
+    display: "block",
+    transition: "all 0.3s ease",
+    cursor: "pointer"
+  };
   const router = useRouter();
 
   useEffect(() => {
@@ -58,7 +100,14 @@ export default function Header() {
           <a href="/#hero" className="nav-link" onClick={(e) => handleLinkClick(e, "hero")}>Home</a>
           <a href="/#categories" className="nav-link" onClick={(e) => handleLinkClick(e, "categories")}>Categories</a>
           <a href="/#services" className="nav-link" onClick={(e) => handleLinkClick(e, "services")}>Sourcing Services</a>
-          <a href="/sourcing-service" className="nav-premium-highlight">Premium Plan</a>
+          <a 
+            href="/sourcing-service" 
+            style={premiumHighlightStyle}
+            onMouseEnter={() => setPremiumHovered(true)}
+            onMouseLeave={() => setPremiumHovered(false)}
+          >
+            Premium Plan
+          </a>
           <a href="/Product Catalogue.pdf" target="_blank" rel="noopener noreferrer" className="nav-link">Catalogues</a>
           <a href="/#how-it-works" className="nav-link" onClick={(e) => handleLinkClick(e, "how-it-works")}>How It Works</a>
           <a href="/#who-we-help" className="nav-link" onClick={(e) => handleLinkClick(e, "who-we-help")}>Who We Help</a>
@@ -89,7 +138,15 @@ export default function Header() {
             <a href="/#hero" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "hero")}>Home</a>
             <a href="/#categories" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "categories")}>Categories</a>
             <a href="/#services" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "services")}>Sourcing Services</a>
-            <a href="/sourcing-service" className="nav-mobile-premium-highlight" onClick={() => setMobileMenuOpen(false)}>Premium Plan</a>
+            <a 
+              href="/sourcing-service" 
+              style={mobilePremiumStyle}
+              onMouseEnter={() => setMobilePremiumHovered(true)}
+              onMouseLeave={() => setMobilePremiumHovered(false)}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Premium Plan
+            </a>
             <a href="/Product Catalogue.pdf" target="_blank" rel="noopener noreferrer" className="nav-mobile-link" onClick={() => setMobileMenuOpen(false)}>Catalogues</a>
             <a href="/#how-it-works" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "how-it-works")}>How It Works</a>
             <a href="/#who-we-help" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "who-we-help")}>Who We Help</a>
