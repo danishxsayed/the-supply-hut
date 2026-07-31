@@ -63,7 +63,7 @@ export default function Header() {
           <a href="/#how-it-works" className="nav-link" onClick={(e) => handleLinkClick(e, "how-it-works")}>How It Works</a>
           <a href="/#who-we-help" className="nav-link" onClick={(e) => handleLinkClick(e, "who-we-help")}>Who We Help</a>
           <a href="/#footer" className="nav-link" onClick={(e) => handleLinkClick(e, "footer")}>About Us</a>
-          
+
           <a href="/#detailed-rfq" className="btn btn-header-enquiry" onClick={(e) => handleLinkClick(e, "detailed-rfq")}>
             <span>Send an Enquiry</span>
             <svg className="btn-chat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -73,7 +73,7 @@ export default function Header() {
         </nav>
 
         {/* Mobile Toggle Button */}
-        <button 
+        <button
           className={`nav-toggle ${mobileMenuOpen ? "active" : ""}`}
           onClick={toggleMobileMenu}
           aria-label="Toggle Navigation"
@@ -94,7 +94,7 @@ export default function Header() {
             <a href="/#how-it-works" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "how-it-works")}>How It Works</a>
             <a href="/#who-we-help" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "who-we-help")}>Who We Help</a>
             <a href="/#footer" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "footer")}>About Us</a>
-            
+
             <a href="/#detailed-rfq" className="btn btn-header-enquiry w-full" onClick={(e) => handleLinkClick(e, "detailed-rfq")}>
               <span>Send an Enquiry</span>
               <svg className="btn-chat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
