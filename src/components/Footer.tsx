@@ -133,7 +133,7 @@ export default function Footer() {
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
-              <span className="contact-address-text">25 City Road, London EC1V 2NX, United Kingdom</span>
+              <span className="contact-address-text">25 City Road, London EC1Y 1AA, United Kingdom</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="contact-svg-icon">
@@ -166,7 +166,7 @@ export default function Footer() {
           &copy; 2025 The Supply Hut. All rights reserved.
         </span>
         <span className="trading-address-text">
-          BM Infinity Group Ltd., 25 City Road, London EC1V 2NX, United Kingdom
+          BM Infinity Group Ltd., 25 City Road, London EC1Y 1AA, United Kingdom
         </span>
       </div>
     </footer>

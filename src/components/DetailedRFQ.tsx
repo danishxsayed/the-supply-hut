@@ -405,7 +405,7 @@ export default function DetailedRFQ() {
                     name="deliveryPostcode" 
                     value={formData.deliveryPostcode} 
                     onChange={handleInputChange} 
-                    placeholder="e.g. EC1V 2NX" 
+                    placeholder="e.g. EC1Y 1AA" 
                     className="form-item-input" 
                   />
                 </div>
