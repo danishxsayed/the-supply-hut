@@ -23,6 +23,7 @@ export default function DetailedRFQ() {
   
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [customCountryCode, setCustomCountryCode] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -139,8 +140,8 @@ export default function DetailedRFQ() {
         throw new Error(errorData.error || "Failed to submit request.");
       }
 
-      // Redirect to the premium Product Sourcing Services checkout page
-      router.push("/sourcing-service");
+      // Show success state instead of redirecting
+      setSubmitted(true);
     } catch (err: any) {
       console.error(err);
       alert(`Error submitting request: ${err.message || "Something went wrong"}`);
@@ -176,7 +177,8 @@ export default function DetailedRFQ() {
 
         {/* Unified Sourcing Request Form */}
         <div className="rfq-form-card">
-          <form onSubmit={handleSubmit} className="rfq-detailed-form">
+          {!submitted ? (
+            <form onSubmit={handleSubmit} className="rfq-detailed-form">
             
             {/* SECTION 1: Contact Information */}
             <div className="form-section-block">
@@ -435,7 +437,42 @@ export default function DetailedRFQ() {
               </button>
             </div>
 
-          </form>
+            </form>
+          ) : (
+            <div className="rfq-success-message text-center animate-fade-in">
+              <div className="rfq-success-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="success-check-svg">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3>Request Submitted Successfully!</h3>
+              <p>Thank you for submitting your sourcing request. Our global sourcing team has received your details and will get back to you with manufacturer matches within 24-48 hours.</p>
+              <button 
+                onClick={() => {
+                  setSubmitted(false);
+                  setFormData({
+                    fullName: "",
+                    companyName: "",
+                    emailAddress: "",
+                    countryCode: "+44",
+                    phoneNumber: "",
+                    productCategory: "",
+                    productDescription: "",
+                    productLink: "",
+                    estimatedQuantity: "",
+                    targetBudget: "",
+                    deliveryPostcode: "",
+                    additionalRequirements: ""
+                  });
+                  setPhotoFile(null);
+                }} 
+                className="btn btn-detailed-submit mt-4"
+                style={{ width: "auto", display: "inline-flex", margin: "1.5rem auto 0 auto" }}
+              >
+                Submit Another Request
+              </button>
+            </div>
+          )}
         </div>
 
       </div>
