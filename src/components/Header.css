@@ -178,6 +178,74 @@
   padding-bottom: 0.5rem;
 }
 
+/* Premium Plan highlighted style - stands out like a king */
+.nav-premium-highlight {
+  background: linear-gradient(135deg, #e28a1c 0%, #ffc837 100%);
+  color: #04162e !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.5rem 1.1rem;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(226, 138, 28, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-premium-highlight:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(226, 138, 28, 0.4);
+  background: linear-gradient(135deg, #ffc837 0%, #fc4a1a 100%);
+  color: #ffffff !important;
+}
+
+/* Shimmer animation effect to look extra premium */
+.nav-premium-highlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.75s;
+}
+
+.nav-premium-highlight:hover::before {
+  left: 150%;
+}
+
+.nav-mobile-premium-highlight {
+  background: linear-gradient(135deg, #e28a1c 0%, #ffc837 100%);
+  color: #04162e !important;
+  font-size: 1.05rem;
+  font-weight: 800;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(226, 138, 28, 0.2);
+  border: none;
+  text-decoration: none;
+  display: block;
+  transition: all 0.3s ease;
+}
+
+.nav-mobile-premium-highlight:hover {
+  background: linear-gradient(135deg, #ffc837 0%, #fc4a1a 100%);
+  color: #ffffff !important;
+}
+
 @media (max-width: 768px) {
   .nav-desktop {
     display: none;

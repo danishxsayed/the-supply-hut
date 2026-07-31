@@ -58,7 +58,7 @@ export default function Header() {
           <a href="/#hero" className="nav-link" onClick={(e) => handleLinkClick(e, "hero")}>Home</a>
           <a href="/#categories" className="nav-link" onClick={(e) => handleLinkClick(e, "categories")}>Categories</a>
           <a href="/#services" className="nav-link" onClick={(e) => handleLinkClick(e, "services")}>Sourcing Services</a>
-          <a href="/sourcing-service" className="nav-link">Premium Plan</a>
+          <a href="/sourcing-service" className="nav-premium-highlight">Premium Plan</a>
           <a href="/Product Catalogue.pdf" target="_blank" rel="noopener noreferrer" className="nav-link">Catalogues</a>
           <a href="/#how-it-works" className="nav-link" onClick={(e) => handleLinkClick(e, "how-it-works")}>How It Works</a>
           <a href="/#who-we-help" className="nav-link" onClick={(e) => handleLinkClick(e, "who-we-help")}>Who We Help</a>
@@ -89,7 +89,7 @@ export default function Header() {
             <a href="/#hero" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "hero")}>Home</a>
             <a href="/#categories" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "categories")}>Categories</a>
             <a href="/#services" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "services")}>Sourcing Services</a>
-            <a href="/sourcing-service" className="nav-mobile-link" onClick={() => setMobileMenuOpen(false)}>Premium Plan</a>
+            <a href="/sourcing-service" className="nav-mobile-premium-highlight" onClick={() => setMobileMenuOpen(false)}>Premium Plan</a>
             <a href="/Product Catalogue.pdf" target="_blank" rel="noopener noreferrer" className="nav-mobile-link" onClick={() => setMobileMenuOpen(false)}>Catalogues</a>
             <a href="/#how-it-works" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "how-it-works")}>How It Works</a>
             <a href="/#who-we-help" className="nav-mobile-link" onClick={(e) => handleLinkClick(e, "who-we-help")}>Who We Help</a>
