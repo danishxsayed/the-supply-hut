@@ -36,11 +36,11 @@ export default function DetailedRFQ() {
       
       setFormData(prev => ({
         ...prev,
-        productLink: activeTab === "link" ? (quickProductLink || "") : prev.productLink,
-        productDescription: activeTab === "description" ? (quickProductDescription || "") : prev.productDescription
+        productLink: quickProductLink || prev.productLink,
+        productDescription: quickProductDescription || prev.productDescription
       }));
 
-      if (activeTab === "photo" && quickPhotoFile) {
+      if (quickPhotoFile) {
         setPhotoFile(quickPhotoFile);
       }
     };
